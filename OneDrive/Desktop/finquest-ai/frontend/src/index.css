@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fq-bg-void: #0B1020;
+  --fq-bg-abyss: #070B16;
+  --fq-bg-panel: #111A2E;
+  --fq-bg-elevated: #17233B;
+  --fq-bg-glass: rgba(17, 26, 46, 0.78);
+
+  --fq-primary: #8B5CF6;
+  --fq-primary-bright: #A78BFA;
+  --fq-accent: #06B6D4;
+  --fq-accent-bright: #22D3EE;
+
+  --fq-success: #22C55E;
+  --fq-warning: #F59E0B;
+  --fq-danger: #F43F5E;
+
+  --fq-text: #F8FAFC;
+  --fq-text-muted: #94A3B8;
+
+  --fq-border-violet: rgba(139, 92, 246, 0.24);
+  --fq-border-cyan: rgba(6, 182, 212, 0.24);
+  --fq-border-subtle: rgba(148, 163, 184, 0.14);
+
+  --fq-glow-violet: 0 0 22px -4px rgba(139, 92, 246, 0.45);
+  --fq-glow-cyan: 0 0 22px -4px rgba(6, 182, 212, 0.4);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--fq-bg-void);
+    color: var(--fq-text);
+    font-family: 'Plus Jakarta Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--fq-bg-void);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.16), transparent 36%),
+      radial-gradient(circle at 88% 8%, rgba(6, 182, 212, 0.12), transparent 34%),
+      linear-gradient(180deg, #0B1020 0%, #070B16 100%);
+    background-attachment: fixed;
+    color: var(--fq-text);
+  }
+
+  ::selection {
+    background-color: rgba(139, 92, 246, 0.35);
+    color: #ffffff;
+  }
+
+  /* Custom dark cyber-HUD scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--fq-bg-abyss);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.32);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.55);
+  }
+}
+
+@layer components {
+  .hud-glass {
+    background: var(--fq-bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--fq-border-subtle);
+    box-shadow:
+      0 12px 32px -12px rgba(3, 7, 18, 0.85),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .hud-card {
+    background: linear-gradient(
+      180deg,
+      rgba(23, 35, 59, 0.78) 0%,
+      rgba(17, 26, 46, 0.92) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--fq-border-violet);
+    box-shadow:
+      0 10px 28px -12px rgba(3, 7, 18, 0.85),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .hud-card:hover {
+    border-color: rgba(6, 182, 212, 0.42);
+    box-shadow:
+      0 12px 32px -10px rgba(6, 182, 212, 0.22),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .hud-active-pill {
+    background: linear-gradient(
+      90deg,
+      rgba(139, 92, 246, 0.22) 0%,
+      rgba(6, 182, 212, 0.14) 100%
+    );
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    box-shadow:
+      0 0 18px -6px rgba(139, 92, 246, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .hud-btn-primary {
+    background: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 100%);
+    color: #ffffff;
+    box-shadow: 0 0 20px -4px rgba(139, 92, 246, 0.5);
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      filter 160ms ease;
+  }
+
+  .hud-btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow:
+      0 0 24px -2px rgba(139, 92, 246, 0.6),
+      0 0 14px -2px rgba(6, 182, 212, 0.45);
+  }
+
+  .hud-btn-primary:active {
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .font-hud-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .hud-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hud-text-gradient {
+    background: linear-gradient(90deg, #F8FAFC 0%, #A78BFA 45%, #22D3EE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
